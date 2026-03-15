@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title>Prod by Zibi Mixtape</title>
+    
+    <link rel="icon" type="image/png" href="logo str.png">
+    
+    <style>
+        body {
+            margin: 0;
+            background-color: black;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            height: 100vh;
+            font-family: Arial, sans-serif;
+            overflow: hidden;
+        }
+
+        .pytajniki {
+            font-size: 10vw;
+            letter-spacing: 10px;
+            margin-top: 20vh;
+            font-weight: bold;
+            margin-bottom: 50px;
+        }
+
+        .ukryty-link {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .ukryty-link:hover {
+            color: #888888;
+        }
+
+        .sciezka-dzwiekowa {
+            width: 300px;
+            max-width: 80%;
+            cursor: pointer;
+            transition: opacity 0.3s;
+        }
+
+        .sciezka-dzwiekowa:hover {
+            opacity: 0.7;
+        }
+
+        .instrukcja {
+            margin-top: 30px;
+            color: #555555;
+            font-size: 14px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="pytajniki">
+        <span>?</span>
+        <a href="https://linktr.ee/zibi7" target="_blank" class="ukryty-link">?</a>
+        <span>?</span>
+    </div>
+    
+    <img src="obraz dźwięku.webp" alt="Fala dźwiękowa" class="sciezka-dzwiekowa" id="przycisk-audio">
+
+    <div class="instrukcja" id="tekst-instrukcji">Kliknij w falę, aby włączyć dźwięk</div>
+
+    <audio id="muzyka" src="mixtape cwele.mp3" loop></audio>
+
+    <script>
+        const odtwarzacz = document.getElementById('muzyka');
+        const przyciskAudio = document.getElementById('przycisk-audio');
+        const instrukcja = document.getElementById('tekst-instrukcji');
+
+        przyciskAudio.addEventListener('click', function() {
+            if (odtwarzacz.paused) {
+                odtwarzacz.play();
+                instrukcja.innerHTML = 'Odtwarzanie... (kliknij falę, aby zatrzymać)';
+            } else {
+                odtwarzacz.pause();
+                instrukcja.innerHTML = 'Zatrzymano (kliknij falę, aby wznowić)';
+            }
+        });
+    </script>
+
+</body>
+</html>
